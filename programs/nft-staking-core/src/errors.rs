@@ -16,4 +16,14 @@ pub enum StakingError {
     FreezePeriodNotElapsed,
     #[msg("Overflow")]
     Overflow,
+    #[msg("No rewards to claim")]
+    NoRewardsToClaim,
+    #[msg("Transfer not allowed at this time")]
+    TransferNotAllowed,
+    #[msg("Crank not near boundary, no reward")]
+    CrankNotNearBoundary,
+    #[msg("Oracle already in correct state")]
+    OracleAlreadyCorrectState,
+    #[msg("Insufficient vault funds")]
+    InsufficientVaultFunds,
 }

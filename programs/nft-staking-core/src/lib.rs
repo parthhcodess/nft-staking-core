@@ -31,4 +31,33 @@ pub mod nft_staking_core {
         ctx.accounts.unstake(&ctx.bumps)
     }
 
+    // Task 1.1: Claim rewards without unstaking
+    pub fn claim_rewards(ctx: Context<ClaimRewards>) -> Result<()> {
+        ctx.accounts.claim_rewards(&ctx.bumps)
+    }
+
+    // Task 1.2: Burn staked NFT for bonus rewards
+    pub fn burn_staked_nft(ctx: Context<BurnStakedNft>) -> Result<()> {
+        ctx.accounts.burn_staked_nft(&ctx.bumps)
+    }
+
+    // Task 2: Oracle - Initialize oracle account
+    pub fn initialize_oracle(ctx: Context<InitializeOracle>) -> Result<()> {
+        ctx.accounts.initialize_oracle(&ctx.bumps)
+    }
+
+    // Task 2: Oracle - Crank to update oracle validation based on time
+    pub fn crank_oracle(ctx: Context<CrankOracle>) -> Result<()> {
+        ctx.accounts.crank_oracle()
+    }
+
+    // Task 2: Oracle - Transfer NFT (respects oracle time window)
+    pub fn transfer_nft<'info>(ctx: Context<'_, '_, 'info, 'info, TransferNft<'info>>) -> Result<()> {
+        ctx.accounts.transfer_nft(&ctx.bumps, ctx.remaining_accounts)
+    }
+
+    // Task 2: Oracle - Fund the crank vault
+    pub fn fund_crank_vault(ctx: Context<FundCrankVault>, amount: u64) -> Result<()> {
+        ctx.accounts.fund_crank_vault(amount)
+    }
 }
